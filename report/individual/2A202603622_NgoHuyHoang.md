@@ -49,7 +49,7 @@ Số lấy từ `results/runs.csv` (cột `note`, `requests`, `server_calls`, `r
 | `fault=0.05` | `a1ff2426f2f7` | 416 | 435 | 19 | 0 | 0 |
 | `fault=0.2` | `a1ff2426f2f7` | 415 | 497 | 82 | 2 | 0 |
 
-Ngoài ra `runs.csv` có lần `dev` (fault 0, 416/416/0/0/0) trước thí nghiệm và lần `final` (server khởi động lại không `--fault-rate`: 416 requests, 416 server_calls, 0 retry, 0 failures, 0 fallback) là lần được chấm. Cả 5 lần cùng `workflow_sha` `a1ff2426f2f7`.
+Ngoài ra `runs.csv` có lần `dev` (fault 0, 416/416/0/0/0) trước thí nghiệm và lần `final` (server khởi động lại không `--fault-rate`: 416 requests, 416 server_calls, 0 retry, 0 failures, 0 fallback) Cả 5 lần này cùng `workflow_sha` `a1ff2426f2f7`. Lần cuối `final-lf` (2026-12-11T02:51:52Z, server fault 0: 416 requests, 416 server_calls, 0 retry, 0 failures, 0 fallback, `workflow_sha` `8253325ce993`) là lần được chấm. Lý do chạy lại: `workflow.py` trên máy tôi (Windows, `core.autocrlf=true`) có xuống dòng CRLF nên băm ra `a1ff2426f2f7`, còn bản lưu trong git là LF (`8253325ce993`); `day24 verify` băm byte thô nên một bản clone LF (ví dụ CI ubuntu) sẽ báo mục 6 FAIL. Tôi khôi phục đúng byte LF của bản đã commit (nội dung, logic không đổi, `git diff` rỗng) rồi chạy lại ở fault 0; số đo trùng hệt lần `final`.
 
 Giải thích bằng số (nêu metric và điều kiện cho mọi so sánh):
 
